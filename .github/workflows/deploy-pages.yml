@@ -1,0 +1,69 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Notion 数据变更后定时重建（UTC 00:00 = 北京 08:00）
+    - cron: '0 0 * * *'
+
+# 避免定时构建与 push 构建同时写 gh-pages
+concurrency:
+  group: pages-build
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      STATIC_EXPORT: '1'
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_LINKS_DB_ID: ${{ secrets.NOTION_LINKS_DB_ID }}
+      NOTION_WEBSITE_CONFIG_ID: ${{ secrets.NOTION_WEBSITE_CONFIG_ID }}
+      NOTION_CATEGORIES_DB_ID: ${{ secrets.NOTION_CATEGORIES_DB_ID }}
+      NEXT_PUBLIC_CLARITY_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_ID }}
+      GA_ID: ${{ secrets.GA_ID }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.4
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static site
+        run: |
+          pnpm build
+          # GitHub Pages 默认用 Jekyll，会忽略 _next 等下划线目录
+          touch out/.nojekyll
+
+      - name: Verify export
+        run: |
+          test -f out/index.html || { echo "::error::out/index.html 未生成"; exit 1; }
+          test -f out/.nojekyll || { echo "::error::缺少 .nojekyll"; exit 1; }
+          echo "导出文件数: $(find out -type f | wc -l)"
+
+      - name: Deploy to gh-pages branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: out
+          clean: true
+          commit-message: 'chore: deploy static site [skip ci]'

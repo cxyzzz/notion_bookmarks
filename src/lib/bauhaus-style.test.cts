@@ -14,8 +14,6 @@ test('包豪斯主题用语义选择器修复标注区域', () => {
   const css = readProjectFile('src/themes/bauhaus/style.css');
   const themeSwitcher = readProjectFile('src/components/ui/ThemeSwitcher.tsx');
   const linkContainer = readProjectFile('src/components/layout/LinkContainer.tsx');
-  const weatherDisplay = readProjectFile('src/components/widgets/Weather/WeatherDisplay.tsx');
-  const airQualityBadge = readProjectFile('src/components/widgets/Weather/AirQualityBadge.tsx');
   const linkCard = readProjectFile('src/components/ui/LinkCard.tsx');
 
   assert.equal(css.includes('[data-theme="bauhaus-primary"] .group span,'), false);
@@ -38,8 +36,6 @@ test('包豪斯主题用语义选择器修复标注区域', () => {
       css,
       themeSwitcher,
       linkContainer,
-      weatherDisplay,
-      airQualityBadge,
       linkCard,
     ].join('\n');
 

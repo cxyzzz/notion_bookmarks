@@ -4,6 +4,7 @@ import React, { memo } from 'react'
 import { WebsiteConfig } from '@/types'
 import { FaGithub, FaXTwitter, FaWeibo } from 'react-icons/fa6'
 import { FaBlogger } from 'react-icons/fa'
+import { BASE_PATH } from '@/config';
 import { cn } from '@/lib/utils'
 
 interface FooterProps {
@@ -59,7 +60,7 @@ const Footer = memo(function Footer({ config, className = "" }: FooterProps) {
                 title="即刻"
               >
                 <img
-                  src="/logo_jike.png"
+                  src={`${BASE_PATH}/logo_jike.png`}
                   alt="即刻"
                   width={20}
                   height={20}

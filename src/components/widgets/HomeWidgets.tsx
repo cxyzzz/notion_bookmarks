@@ -2,7 +2,7 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { WidgetSkeleton, HotNewsSkeleton } from '@/components/ui/Skeleton';
+import { WidgetSkeleton } from '@/components/ui/Skeleton';
 import { WebsiteConfig } from '@/types';
 import { motion } from 'framer-motion';
 
@@ -14,21 +14,6 @@ const SimpleTime = dynamic(() => import('@/components/widgets/SimpleTime'), {
 
 const AnalogClock = dynamic(() => import('@/components/widgets/AnalogClock'), {
   loading: () => <WidgetSkeleton className="w-[150px] h-[150px]" />,
-  ssr: false
-});
-
-const Weather = dynamic(() => import('@/components/widgets/Weather'), {
-  loading: () => <WidgetSkeleton className="w-[400px] h-[150px]" />,
-  ssr: false
-});
-
-const IPInfo = dynamic(() => import('@/components/widgets/IPInfo'), {
-  loading: () => <WidgetSkeleton className="w-[220px] h-[150px]" />,
-  ssr: false
-});
-
-const HotNews = dynamic(() => import('@/components/widgets/HotNews'), {
-  loading: () => <HotNewsSkeleton className="w-[300px] h-[150px]" />,
   ssr: false
 });
 
@@ -45,9 +30,6 @@ export default function HomeWidgets({ config }: HomeWidgetsProps) {
     const widgetMap: Record<string, React.ReactNode> = {
         '简易时钟': <SimpleTime />,
         '圆形时钟': <AnalogClock />,
-        '天气': <Weather />,
-        'IP信息': <IPInfo />,
-        '热搜': <HotNews />,
         '自选股': <StockWatchlist />,
     };
 

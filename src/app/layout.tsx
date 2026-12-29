@@ -1,18 +1,12 @@
 import "./globals.css"
-import "qweather-icons/font/qweather-icons.css"
 import "@/themes/theme.css"
-import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/ui/ThemeProvider"
 import { Metadata } from "next"
 import { Clarity } from "@/components/analytics/Clarity"
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics"
-import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import { getWebsiteConfig } from "@/lib/notion"
-import { mergeConfig } from "@/config"
-
-const inter = Inter({ subsets: ["latin"] })
+import { mergeConfig, BASE_PATH } from "@/config"
 
 export const viewport = {
   width: "device-width",
@@ -32,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: config.SITE_DESCRIPTION || "Ezho工具箱，超级个体需要知道的各种好用工具",
     keywords: config.SITE_KEYWORDS?.split(',') || ["AI导航", "超级个体", "工具箱"],
     icons: {
-      icon: '/favicon.ico',
+      icon: `${BASE_PATH}/favicon.ico`,
     },
     openGraph: {
       type: 'website',
@@ -75,11 +69,9 @@ export default async function RootLayout({
         <Clarity clarityId={config.CLARITY_ID || ''} />
         <GoogleAnalytics gaId={config.GA_ID || ''} />
       </head>
-      <body className={inter.className}>
+      <body>
         <ThemeProvider>
           {children}
-          <Analytics />
-          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>

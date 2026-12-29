@@ -1,4 +1,7 @@
-export const FALLBACK_ICON_SRC = '/globe.svg';
+// 不依赖路径别名，保持 node --test 可直接加载
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+export const FALLBACK_ICON_SRC = `${BASE_PATH}/globe.svg`;
 export const ICON_LOAD_TIMEOUT_MS = 4000;
 
 type LinkIconSource = {

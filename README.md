@@ -62,8 +62,8 @@
 - 支持多级分类导航
 - 响应式设计，支持桌面和移动端
 - 支持多主题切换（简约主题、赛博朋克主题、包豪斯经典三原色主题、麦金塔 1984 复古主题）
-- 支持桌面小组件（时钟、天气、IP 信息、热搜、自选股等），自选股支持 A 股、ETF、港股和指数行情
-- 一键部署到 Vercel
+- 支持桌面小组件（简易时钟、圆形时钟、自选股），自选股支持 A 股、ETF、港股和指数行情
+- 通过 GitHub Actions 静态构建并部署到 GitHub Pages
 
 ## 快速开始
 [保姆级教程](https://ezho.top/code/2025/02/21/notion-bookmarks-handbook)
@@ -82,3 +82,9 @@ pnpm test
 pnpm lint
 pnpm build
 ```
+
+### GitHub Pages 部署
+
+`main` 分支的 push、手动触发、每天 UTC 00:00 定时都会构建：`pnpm build`（`STATIC_EXPORT=1`）生成 `out/`，再由 workflow 推送到 `gh-pages` 分支。仓库 Secrets 需配置 `NOTION_TOKEN`、`NOTION_LINKS_DB_ID`、`NOTION_WEBSITE_CONFIG_ID`、`NOTION_CATEGORIES_DB_ID`；可选 `NEXT_PUBLIC_CLARITY_ID`、`GA_ID`。Pages 设置选 **Deploy from a branch / gh-pages / root**，站点地址为 `https://<owner>.github.io/<repo>/`。
+
+自定义域名时把 workflow 里的 `NEXT_PUBLIC_BASE_PATH` 置空，并在 `gh-pages` 分支根目录放 `CNAME` 文件。

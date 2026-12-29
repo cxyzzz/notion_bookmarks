@@ -1,3 +1,6 @@
+// GitHub Pages 项目页前缀（自定义域名部署时为空串）
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 // 默认配置
 export const defaultConfig = {
     // 基础配置
