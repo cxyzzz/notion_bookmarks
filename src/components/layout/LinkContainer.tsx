@@ -69,17 +69,17 @@ const LinkContainer = memo(function LinkContainer({
     <div className="w-full min-w-0">
       {normalizedQuery ? (
         <section className="space-y-4 pb-12" aria-live="polite">
-          <div className="text-sm text-muted-foreground">
+          <div className="text-base sm:text-sm text-muted-foreground">
             找到 {searchResults.length} 个结果
           </div>
           {searchResults.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 w-full">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 w-full">
               {searchResults.map((link) => (
                 <LinkCard key={link.id} link={link} className="w-full" />
               ))}
             </div>
           ) : (
-            <div className="text-sm text-muted-foreground">没有找到匹配的链接</div>
+            <div className="text-base sm:text-sm text-muted-foreground">没有找到匹配的链接</div>
           )}
         </section>
       ) : (
@@ -121,9 +121,9 @@ const LinkContainer = memo(function LinkContainer({
                     <h3 className="text-lg font-medium text-foreground/90">
                       {subCategory}
                     </h3>
-                    <div className="text-sm text-muted-foreground">({links.length})</div>
+                    <div className="text-base sm:text-sm text-muted-foreground">({links.length})</div>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 w-full">
+                  <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 w-full">
                     {links.map((link) => (
                       <LinkCard key={link.id} link={link} className="w-full" />
                     ))}

@@ -44,7 +44,7 @@ export default function HomeWidgets({ config }: HomeWidgetsProps) {
                 className="relative overflow-hidden"
             >
                 <div className="flex overflow-x-auto pb-4 scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent">
-                    <div className="flex space-x-4 px-1">
+                    <div className="flex gap-2 px-1">
                         {widgetConfig.map((name, idx) => {
                             const Comp = widgetMap[name];
                             if (!Comp) return null;

@@ -25,8 +25,8 @@ export default function TopBar({ siteTitle = '', showThemeSwitcher }: TopBarProp
         跳到主内容
       </a>
       <div className="flex h-full items-center gap-3 px-4">
-        {/* 两端都显示标题：不依赖断点类或主题 CSS 的 neon-title，保证始终可见 */}
-        <div className="flex items-center gap-2 shrink-0 min-w-0 lg:w-[268px]">
+        {/* 标题两端都可见；移动端允许收缩让位给搜索框，桌面固定宽度与侧栏对齐 */}
+        <div className="flex items-center gap-2 min-w-0 max-w-[38%] sm:max-w-none lg:w-[268px] lg:shrink-0">
           <Rocket className="w-5 h-5 shrink-0 text-foreground" />
           <h1 className="neon-title text-base font-semibold text-foreground whitespace-nowrap truncate">
             {siteTitle}
@@ -36,7 +36,7 @@ export default function TopBar({ siteTitle = '', showThemeSwitcher }: TopBarProp
           <SearchBox />
         </div>
         {showThemeSwitcher !== 'false' && (
-          <div className="shrink-0 lg:hidden">
+          <div className="shrink-0">
             <ThemeSwitcher />
           </div>
         )}

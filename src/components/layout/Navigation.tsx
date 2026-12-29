@@ -3,7 +3,6 @@
 import React, { useState, useEffect, memo, useCallback } from 'react'
 import { cn } from '@/lib/utils'
 import * as Icons from 'lucide-react'
-import { WebsiteConfig } from '@/types'
 import { useTheme } from 'next-themes'
 
 interface Category {
@@ -18,18 +17,9 @@ interface Category {
 
 interface NavigationProps {
   categories: Category[]
-  config: WebsiteConfig
 }
 
-const defaultConfig: WebsiteConfig = {
-  SOCIAL_GITHUB: '',
-  SOCIAL_BLOG: '',
-  SOCIAL_X: '',
-  SOCIAL_JIKE: '',
-  SOCIAL_WEIBO: ''
-}
-
-const Navigation = memo(function Navigation({ categories, config = defaultConfig }: NavigationProps) {
+const Navigation = memo(function Navigation({ categories }: NavigationProps) {
   const [activeCategory, setActiveCategory] = useState<string>('')
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set())
   const { theme } = useTheme(); // Get current theme
@@ -98,7 +88,7 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
                     key={category.id}
                     onClick={() => handleNavClick(category.id)}
                     className={cn(
-                      "mobile-nav-category-button whitespace-nowrap px-3 py-1.5 text-sm rounded-full transition-colors shrink-0",
+                      "mobile-nav-category-button min-h-11 whitespace-nowrap px-4 text-base rounded-full transition-colors shrink-0",
                       isMobileCategoryActive
                         ? theme === 'bauhaus-primary'
                           ? "mobile-nav-category-active font-medium"
@@ -121,13 +111,7 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
 
       {/* 桌面端边导航 */}
       <nav aria-label="分类导航" className="hidden lg:block w-[280px] flex-shrink-0 h-full p-4 overflow-y-auto border-r">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center space-x-2">
-            <Icons.Rocket className="w-5 h-5 text-foreground" />
-            <span className="neon-title">{config.SITE_TITLE}</span>
-          </div>
-          {/* 主题切换已移到固定顶栏，避免重复 */}
-        </div>
+        {/* 站点标题与主题切换都在固定顶栏，侧栏不再重复 */}
         <ul className="space-y-1 pb-24">
           {categories.map((category) => {
             const IconComponent = category.iconName && (category.iconName in Icons)
@@ -144,7 +128,7 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
                   <button
                     onClick={() => handleCategoryToggle(category.id)}
                     className={cn(
-                      "nav-category-button w-full flex items-center justify-between px-4 py-2 rounded-lg transition-colors",
+                      "nav-category-button w-full min-h-11 flex items-center justify-between px-4 py-2 rounded-lg transition-colors",
                       isCategoryActive
                         ? theme === 'simple-dark'
                           ? "nav-category-active bg-accent text-foreground font-medium"
@@ -173,7 +157,7 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
                           <button
                             onClick={() => handleNavClick(category.id, subCategory.id)}
                             className={cn(
-                              "nav-subcategory-button w-full text-left px-4 py-2 rounded-lg transition-colors text-sm",
+                              "nav-subcategory-button w-full min-h-10 text-left px-4 py-2 rounded-lg transition-colors text-sm",
                               activeCategory === `${category.id}-${subCategory.id}`
                                 ? theme === 'simple-dark'
                                   ? "nav-subcategory-active bg-accent text-foreground font-medium"

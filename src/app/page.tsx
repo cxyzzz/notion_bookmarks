@@ -61,11 +61,11 @@ export default async function HomePage() {
       <TopBar siteTitle={config.SITE_TITLE} showThemeSwitcher={config.SHOW_THEME_SWITCHER} />
       {/* 移动端：Navigation 会渲染自己的 fixed 分类导航；PC 端由 aside 控制显隐 */}
       <div className="lg:hidden">
-        <Navigation categories={categoriesWithSubs} config={config} />
+        <Navigation categories={categoriesWithSubs} />
       </div>
       {/* PC端侧边栏导航 */}
       <aside className="fixed left-0 w-[300px] z-20 hidden lg:block pb-24" style={{ top: 'var(--topbar-height)', height: 'calc(100vh - var(--topbar-height))' }}>
-        <Navigation categories={categoriesWithSubs} config={config} />
+        <Navigation categories={categoriesWithSubs} />
       </aside>
       <main id="main-content" tabIndex={-1} className="ml-0 lg:ml-[300px] min-h-screen flex flex-col outline-none" style={{ paddingTop: 'var(--main-top-padding)' }}>
         {config.WIDGET_CONFIG && (

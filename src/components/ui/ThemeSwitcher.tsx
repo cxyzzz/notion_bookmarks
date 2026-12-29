@@ -67,7 +67,7 @@ export function ThemeSwitcher({ className }: ThemeSwitcherProps) {
           e.stopPropagation()
           setIsOpen(!isOpen)
         }}
-        className="theme-switcher-trigger p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+        className="theme-switcher-trigger flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground transition-colors"
         aria-label="切换主题"
         aria-haspopup="menu"
         aria-expanded={isOpen}
