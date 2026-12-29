@@ -72,6 +72,7 @@
 - 支持多级分类导航
 - 响应式设计，支持桌面和移动端
 - 支持多主题切换（简约主题、赛博朋克主题、包豪斯经典三原色主题、麦金塔 1984 复古主题）
+- 支持搜索：名称、描述、网址、分类、标签，多关键词空格分隔（AND），Ctrl/⌘ + K 聚焦、Esc 清空
 - 支持桌面小组件（简易时钟、圆形时钟、自选股），自选股支持 A 股、ETF、港股和指数行情
 - 通过 GitHub Actions 静态构建并部署到 GitHub Pages
 
@@ -102,6 +103,7 @@ pnpm build
 - Pages 设置：**Build and deployment → Source** 选 **GitHub Actions**。
 - 仓库 Secrets：`NOTION_TOKEN`、`NOTION_LINKS_DB_ID`、`NOTION_WEBSITE_CONFIG_ID`、`NOTION_CATEGORIES_DB_ID`；可选 `NEXT_PUBLIC_CLARITY_ID`、`GA_ID`。
 - pnpm 版本由 `package.json` 的 `packageManager` 字段决定，请保留 `pnpm-lock.yaml`，不要提交 `package-lock.json`。
+- CI 缓存：`setup-node` 的 `cache: 'pnpm'` 缓存 pnpm store（依赖安装 ~3s），另用 `actions/cache` 缓存 `.next/cache`（webpack 编译缓存）。
 - 自定义域名：把 workflow 里的 `NEXT_PUBLIC_BASE_PATH` 置空，并在 Pages 设置里填 Custom domain。
 
 静态站没有服务端，书签数据在构建时从 Notion 拉取并写进 HTML；`WIDGET_CONFIG` 里已移除的组件名（天气/热搜/IP 信息）会自动跳过。
