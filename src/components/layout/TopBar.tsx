@@ -18,13 +18,19 @@ export default function TopBar({ siteTitle = '', showThemeSwitcher }: TopBarProp
       style={{ height: 'var(--topbar-height)' }}
       data-topbar
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:ring-2 focus:ring-ring"
+      >
+        跳到主内容
+      </a>
       <div className="flex h-full items-center gap-3 px-4">
         {/* 两端都显示标题：不依赖断点类或主题 CSS 的 neon-title，保证始终可见 */}
         <div className="flex items-center gap-2 shrink-0 min-w-0 lg:w-[268px]">
           <Rocket className="w-5 h-5 shrink-0 text-foreground" />
-          <span className="neon-title text-base font-semibold text-foreground whitespace-nowrap truncate">
+          <h1 className="neon-title text-base font-semibold text-foreground whitespace-nowrap truncate">
             {siteTitle}
-          </span>
+          </h1>
         </div>
         <div className="flex-1 min-w-0 flex justify-center lg:justify-start">
           <SearchBox />

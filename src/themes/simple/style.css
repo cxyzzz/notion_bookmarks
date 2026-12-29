@@ -1,8 +1,5 @@
 /* 简约主题样式 */
 
-/* 导入思源黑体 */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
-
 /* 浅色主题基础样式 */
 [data-theme="simple-light"] {
   background-color: hsl(0 0% 100%);
@@ -114,43 +111,6 @@
   background: var(--primary);
   color: var(--primary-foreground);
   font-weight: var(--font-weight-medium);
-}
-
-[data-theme^="simple"] .hot-news-item {
-  background-color: var(--card);
-  color: var(--card-foreground);
-  border-radius: var(--radius);
-  border: var(--border-width) var(--border-style) var(--border);
-  box-shadow: var(--shadow-sm);
-  transition: all var(--transition-duration) var(--transition-timing);
-}
-
-[data-theme^="simple"] .hot-news-item:hover {
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-1px);
-  border-left-color: var(--primary);
-  background: var(--accent);
-}
-
-[data-theme^="simple"] .hot-news-index {
-  color: var(--muted-foreground);
-}
-
-[data-theme^="simple"] .hot-news-title {
-  color: var(--card-foreground);
-  transition: color var(--transition-duration) var(--transition-timing);
-}
-
-[data-theme^="simple"] .hot-news-item:hover .hot-news-title {
-  color: var(--primary);
-}
-
-[data-theme^="simple"] .hot-news-views {
-  color: var(--muted-foreground);
-}
-
-[data-theme^="simple"] .hot-news-icon {
-  color: var(--muted-foreground);
 }
 
 /* 如果需要覆盖某些默认样式，可以在这里添加 */

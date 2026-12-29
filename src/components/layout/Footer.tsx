@@ -92,7 +92,7 @@ const Footer = memo(function Footer({ config, className = "" }: FooterProps) {
                 title="小红书"
               >
                 <img
-                  src="/xhs_logo.svg"
+                  src={`${BASE_PATH}/xhs_logo.svg`}
                   alt="小红书"
                   width={20}
                   height={20}

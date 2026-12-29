@@ -1,17 +1,18 @@
 import "./globals.css"
 import "@/themes/theme.css"
 import { ThemeProvider } from "@/components/ui/ThemeProvider"
-import { Metadata } from "next"
+import { Metadata, Viewport } from "next"
 import { Clarity } from "@/components/analytics/Clarity"
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics"
 
 import { getWebsiteConfig } from "@/lib/notion"
 import { mergeConfig, BASE_PATH } from "@/config"
+import ColorSchemeSync from "@/components/layout/ColorSchemeSync"
 
-export const viewport = {
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  colorScheme: "light dark",
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -65,12 +66,12 @@ export default async function RootLayout({
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <Clarity clarityId={config.CLARITY_ID || ''} />
         <GoogleAnalytics gaId={config.GA_ID || ''} />
       </head>
       <body>
         <ThemeProvider>
+          <ColorSchemeSync />
           {children}
         </ThemeProvider>
       </body>

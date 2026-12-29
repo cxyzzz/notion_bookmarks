@@ -25,10 +25,6 @@ test('包豪斯主题用语义选择器修复标注区域', () => {
     'theme-switcher-option',
     'section-heading-icon',
     'section-heading-title',
-    'weather-location-trigger',
-    'air-quality-badge',
-    'air-quality-category',
-    'air-quality-value',
     'link-tag',
     'link-tag-label',
   ].forEach((className) => {

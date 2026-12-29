@@ -67,7 +67,7 @@ export default async function HomePage() {
       <aside className="fixed left-0 w-[300px] z-20 hidden lg:block pb-24" style={{ top: 'var(--topbar-height)', height: 'calc(100vh - var(--topbar-height))' }}>
         <Navigation categories={categoriesWithSubs} config={config} />
       </aside>
-      <main className="ml-0 lg:ml-[300px] min-h-screen flex flex-col" style={{ paddingTop: 'var(--main-top-padding)' }}>
+      <main id="main-content" tabIndex={-1} className="ml-0 lg:ml-[300px] min-h-screen flex flex-col outline-none" style={{ paddingTop: 'var(--main-top-padding)' }}>
         {config.WIDGET_CONFIG && (
           <div className="w-full">
               <HomeWidgets config={config} />

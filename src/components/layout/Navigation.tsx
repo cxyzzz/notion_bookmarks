@@ -84,7 +84,7 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
   return (
     <>
       {/* 移动端顶部导航 */}
-      <nav className="lg:hidden fixed left-0 right-0 z-30 bg-background border-b" style={{ top: 'var(--topbar-height)' }}>
+      <nav aria-label="分类导航" className="lg:hidden fixed left-0 right-0 z-30 bg-background border-b" style={{ top: 'var(--topbar-height)' }}>
         <div className="overflow-x-auto flex items-center h-12 border-t scrollbar-none">
           <div className="flex px-4 min-w-full">
             <div className="flex space-x-2 mx-auto">
@@ -120,7 +120,7 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
       </nav>
 
       {/* 桌面端边导航 */}
-      <nav className="hidden lg:block w-[280px] flex-shrink-0 h-full p-4 overflow-y-auto border-r">
+      <nav aria-label="分类导航" className="hidden lg:block w-[280px] flex-shrink-0 h-full p-4 overflow-y-auto border-r">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-2">
             <Icons.Rocket className="w-5 h-5 text-foreground" />

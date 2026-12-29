@@ -24,9 +24,6 @@ test('麦金塔主题使用语义选择器隔离导航和主题菜单状态', ()
     '.platform-tab-active',
     '.nav-category-button',
     '.nav-subcategory-button',
-    '.hot-news-item',
-    '.weather-location-trigger',
-    '.air-quality-badge',
   ].forEach((snippet) => {
     const source = [css, themeSwitcher, navigation].join('\n');
     assert.ok(source.includes(snippet), `missing ${snippet}`);
@@ -118,8 +115,6 @@ test('麦金塔主题细化被标注区域的对齐和留白', () => {
   const css = readProjectFile('src/themes/macintosh-1984/style.css');
   const linkCardRule = css.match(/\[data-theme="macintosh-1984"\] a\.group \{[\s\S]*?\n\}/)?.[0] || '';
   const headingRule = css.match(/\[data-theme="macintosh-1984"\] a\.group h3[\s\S]*?\n\}/)?.[0] || '';
-  const weatherControlRule = css.match(/\[data-theme="macintosh-1984"\] \.weather-widget \.weather-location-trigger[\s\S]*?\n\}/)?.[0] || '';
-  const airBadgeRule = css.match(/\[data-theme="macintosh-1984"\] \.weather-widget \.air-quality-badge \{[\s\S]*?\n\}/)?.[0] || '';
   const themeTriggerRule = css.match(/\[data-theme="macintosh-1984"\] \.theme-switcher-trigger \{[\s\S]*?\n\}/)?.[0] || '';
 
   [
@@ -134,26 +129,6 @@ test('麦金塔主题细化被标注区域的对齐和留白', () => {
     'line-height: 1.2;',
   ].forEach((snippet) => {
     assert.ok(headingRule.includes(snippet), `missing heading snippet ${snippet}`);
-  });
-
-  [
-    'display: inline-flex;',
-    'width: 1.25rem;',
-    'height: 1.25rem;',
-    'margin-left: 0.35rem;',
-    'padding: 0;',
-    'vertical-align: middle;',
-  ].forEach((snippet) => {
-    assert.ok(weatherControlRule.includes(snippet), `missing weather control snippet ${snippet}`);
-  });
-
-  [
-    'height: 1.35rem;',
-    'min-width: 3.4rem;',
-    'padding: 0 0.45rem;',
-    'justify-content: space-between;',
-  ].forEach((snippet) => {
-    assert.ok(airBadgeRule.includes(snippet), `missing air badge snippet ${snippet}`);
   });
 
   [

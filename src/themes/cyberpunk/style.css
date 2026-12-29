@@ -1,7 +1,6 @@
 /* 赛博朋克主题样式 - 同步原项目风格 */
 
 /* 导入字体 */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
 /* 全局变量 */
 [data-theme="cyberpunk-dark"] {
@@ -46,6 +45,9 @@
   padding: 2px;
   background: linear-gradient(135deg, hsl(286, 100%, 65%), hsl(180, 100%, 55%));
   -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
     linear-gradient(#fff 0 0) content-box, 
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -194,39 +196,4 @@
   color: #fff;
   text-shadow: 0 0 10px currentColor;
   border-radius: 0 !important;
-}
-
-[data-theme="cyberpunk-dark"] .hot-news-item {
-  border-left: 2px solid transparent;
-  transition: all 0.3s ease;
-  border-radius: 0 !important;
-}
-
-[data-theme="cyberpunk-dark"] .hot-news-item:hover {
-  border-left-color: hsl(286, 100%, 65%);
-  background: linear-gradient(90deg, hsla(286, 100%, 65%, 0.2), transparent);
-}
-
-[data-theme="cyberpunk-dark"] .hot-news-index {
-  font-family: 'Orbitron', monospace;
-  color: hsl(286, 100%, 65%);
-  text-shadow: 0 0 10px currentColor;
-}
-
-[data-theme="cyberpunk-dark"] .hot-news-title {
-  color: #fff;
-  transition: all 0.3s ease;
-}
-
-[data-theme="cyberpunk-dark"] .hot-news-item:hover .hot-news-title {
-  color: hsl(180, 100%, 55%);
-  text-shadow: 0 0 10px currentColor;
-}
-
-[data-theme="cyberpunk-dark"] .hot-news-views {
-  color: hsl(232, 20%, 70%);
-}
-
-[data-theme="cyberpunk-dark"] .hot-news-icon {
-  color: hsl(180, 100%, 55%);
 }
