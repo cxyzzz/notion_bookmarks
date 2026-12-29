@@ -5,6 +5,14 @@
 🎉更新内容及更新方法见[保姆级教程](https://moyuguy.github.io/docs_notion_bookmarks/guide/getting-started.html)
 
 <details>
+  <summary> 2026/12/29</summary>
+ - 2026/12/29 部署方式由 Vercel 改为 GitHub Actions 静态构建 + GitHub Pages（官方 Actions 源），站点地址 [cxyzzz.github.io/notion_bookmarks](https://cxyzzz.github.io/notion_bookmarks/)。</br>
+ - 静态站没有服务端，移除天气、热搜、IP 信息小组件及其 API 路由，同时移除 Vercel Analytics / Speed Insights 等不再使用的依赖。</br>
+ - 保留简易时钟、圆形时钟、自选股小组件；Notion 里 `WIDGET_CONFIG` 填的已移除组件名会被自动忽略。</br>
+ - 资源路径按 `/<repo>` 前缀生成，字体改为系统字体栈，避免构建时依赖外部字体服务。</br>
+</details>
+
+<details>
   <summary> 2026/7/1</summary>
  - 2026/7/1 新增「自选股」小组件，支持在桌面组件区查看 A 股、ETF、港股和指数行情。</br>
  - 支持按名称或代码搜索添加标的，自选列表保存在浏览器本地，并提供单列/双列两种展示模式。</br>
@@ -48,7 +56,9 @@
 </details>
 
 ## 项目预览
-> 🔗 [在线演示](https://portal.ezho.top/)
+> 🔗 [在线演示](https://cxyzzz.github.io/notion_bookmarks/)（本仓库 GitHub Pages 部署）
+>
+> 上游项目演示：[portal.ezho.top](https://portal.ezho.top/)
 ![项目预览](https://github.com/user-attachments/assets/1d864d20-44b3-4678-b649-6ba96821f1c4)
 
 
@@ -66,7 +76,7 @@
 - 通过 GitHub Actions 静态构建并部署到 GitHub Pages
 
 ## 快速开始
-[保姆级教程](https://ezho.top/code/2025/02/21/notion-bookmarks-handbook)
+[保姆级教程](https://ezho.top/code/2025/02/21/notion-bookmarks-handbook)（原 Vercel 部署教程，Notion 数据库与环境变量配置部分仍适用；部署请见下方 GitHub Pages 章节）
 
 ### 本地开发
 
@@ -85,6 +95,13 @@ pnpm build
 
 ### GitHub Pages 部署
 
-`main` 分支的 push、手动触发、每天 UTC 00:00 定时都会构建：`pnpm build`（`STATIC_EXPORT=1`）生成 `out/`，由 `actions/upload-pages-artifact` 上传、`actions/deploy-pages` 部署。仓库 Secrets 需配置 `NOTION_TOKEN`、`NOTION_LINKS_DB_ID`、`NOTION_WEBSITE_CONFIG_ID`、`NOTION_CATEGORIES_DB_ID`；可选 `NEXT_PUBLIC_CLARITY_ID`、`GA_ID`。Pages 设置的 **Build and deployment → Source** 选 **GitHub Actions**，站点地址为 `https://<owner>.github.io/<repo>/`。
+站点地址：`https://cxyzzz.github.io/notion_bookmarks/`
 
-自定义域名时把 workflow 里的 `NEXT_PUBLIC_BASE_PATH` 置空，并在 Pages 设置里填 Custom domain。
+- 触发：`main` 分支 push、`workflow_dispatch` 手动、每天 UTC 00:00（北京 08:00）定时（刷新 Notion 数据）。
+- 流程：`pnpm build`（`STATIC_EXPORT=1`）生成 `out/`，经 `configure-pages` → `upload-pages-artifact` → `deploy-pages` 部署，部署记录挂在 `github-pages` environment。
+- Pages 设置：**Build and deployment → Source** 选 **GitHub Actions**。
+- 仓库 Secrets：`NOTION_TOKEN`、`NOTION_LINKS_DB_ID`、`NOTION_WEBSITE_CONFIG_ID`、`NOTION_CATEGORIES_DB_ID`；可选 `NEXT_PUBLIC_CLARITY_ID`、`GA_ID`。
+- pnpm 版本由 `package.json` 的 `packageManager` 字段决定，请保留 `pnpm-lock.yaml`，不要提交 `package-lock.json`。
+- 自定义域名：把 workflow 里的 `NEXT_PUBLIC_BASE_PATH` 置空，并在 Pages 设置里填 Custom domain。
+
+静态站没有服务端，书签数据在构建时从 Notion 拉取并写进 HTML；`WIDGET_CONFIG` 里已移除的组件名（天气/热搜/IP 信息）会自动跳过。
