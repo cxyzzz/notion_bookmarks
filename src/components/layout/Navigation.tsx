@@ -85,13 +85,6 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
     <>
       {/* 移动端顶部导航 */}
       <nav className="lg:hidden fixed left-0 right-0 z-30 bg-background border-b" style={{ top: 'var(--topbar-height)' }}>
-        <div className="flex items-center justify-between px-4 h-16">
-          <div className="flex items-center space-x-2">
-            <Icons.Rocket className="w-5 h-5 text-foreground" />
-            <span className="neon-title">{config.SITE_TITLE}</span>
-          </div>
-          {/* 主题切换已移到固定顶栏，避免重复 */}
-        </div>
         <div className="overflow-x-auto flex items-center h-12 border-t scrollbar-none">
           <div className="flex px-4 min-w-full">
             <div className="flex space-x-2 mx-auto">

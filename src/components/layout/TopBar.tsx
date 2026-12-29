@@ -19,11 +19,14 @@ export default function TopBar({ siteTitle = '', showThemeSwitcher }: TopBarProp
       data-topbar
     >
       <div className="flex h-full items-center gap-3 px-4">
-        <div className="hidden lg:flex items-center gap-2 shrink-0 w-[268px]">
-          <Rocket className="w-5 h-5 text-foreground" />
-          <span className="neon-title truncate">{siteTitle}</span>
+        {/* 两端都显示标题：不依赖断点类或主题 CSS 的 neon-title，保证始终可见 */}
+        <div className="flex items-center gap-2 shrink-0 min-w-0 lg:w-[268px]">
+          <Rocket className="w-5 h-5 shrink-0 text-foreground" />
+          <span className="neon-title text-base font-semibold text-foreground whitespace-nowrap truncate">
+            {siteTitle}
+          </span>
         </div>
-        <div className="flex-1 flex justify-center lg:justify-start">
+        <div className="flex-1 min-w-0 flex justify-center lg:justify-start">
           <SearchBox />
         </div>
         {showThemeSwitcher !== 'false' && (

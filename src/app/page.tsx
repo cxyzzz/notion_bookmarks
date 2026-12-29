@@ -59,7 +59,10 @@ export default async function HomePage() {
     <div className="min-h-screen bg-gradient-to-b from-background to-secondary/20">
       {/* 固定顶栏：移动/PC 共用的搜索框 */}
       <TopBar siteTitle={config.SITE_TITLE} showThemeSwitcher={config.SHOW_THEME_SWITCHER} />
-      {/* 移动端顶部导航（Navigation 内部自带 fixed 顶栏，位置由 --topbar-height 控制） */}
+      {/* 移动端：Navigation 会渲染自己的 fixed 分类导航；PC 端由 aside 控制显隐 */}
+      <div className="lg:hidden">
+        <Navigation categories={categoriesWithSubs} config={config} />
+      </div>
       {/* PC端侧边栏导航 */}
       <aside className="fixed left-0 w-[300px] z-20 hidden lg:block pb-24" style={{ top: 'var(--topbar-height)', height: 'calc(100vh - var(--topbar-height))' }}>
         <Navigation categories={categoriesWithSubs} config={config} />

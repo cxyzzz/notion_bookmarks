@@ -6,7 +6,8 @@
   :root {
     /* 固定顶栏高度与内容区顶部偏移（避开顶栏/移动端导航） */
     --topbar-height: 56px;
-    --main-top-padding: 176px;
+    /* 顶栏 56px + 移动端分类导航条 48px + 8px 余量 = 112px */
+    --main-top-padding: 112px;
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
