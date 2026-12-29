@@ -25,14 +25,14 @@ export default function SearchBox() {
   }, [setQuery]);
 
   return (
-    <div className="relative w-full max-w-md" data-search-box>
+    <div className="relative w-full max-w-xs" data-search-box>
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
       <input
         ref={inputRef}
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="搜索名称、描述、网址、分类或标签…（Ctrl/⌘ + K）"
+        placeholder="搜索书签…（Ctrl/⌘ + K）"
         aria-label="搜索书签"
         className="w-full h-9 pl-9 pr-9 rounded-lg border border-border bg-card/80 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-ring"
       />
