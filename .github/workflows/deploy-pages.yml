@@ -8,13 +8,15 @@ on:
     # Notion 数据变更后定时重建（UTC 00:00 = 北京 08:00）
     - cron: '0 0 * * *'
 
-# 避免定时构建与 push 构建同时写 gh-pages
+# 只允许一个部署在进行中，且不打断正在跑的那次
 concurrency:
-  group: pages-build
+  group: pages
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   build:
@@ -31,39 +33,46 @@ jobs:
       GA_ID: ${{ secrets.GA_ID }}
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           # 版本由 package.json 的 packageManager 字段决定
           run_install: false
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'pnpm'
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build static site
-        run: |
-          pnpm build
-          # GitHub Pages 默认用 Jekyll，会忽略 _next 等下划线目录
-          touch out/.nojekyll
+        run: pnpm build
 
       - name: Verify export
         run: |
           test -f out/index.html || { echo "::error::out/index.html 未生成"; exit 1; }
-          test -f out/.nojekyll || { echo "::error::缺少 .nojekyll"; exit 1; }
           echo "导出文件数: $(find out -type f | wc -l)"
 
-      - name: Deploy to gh-pages branch
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          branch: gh-pages
-          folder: out
-          clean: true
-          commit-message: 'chore: deploy static site [skip ci]'
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

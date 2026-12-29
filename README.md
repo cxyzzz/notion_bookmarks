@@ -85,6 +85,6 @@ pnpm build
 
 ### GitHub Pages 部署
 
-`main` 分支的 push、手动触发、每天 UTC 00:00 定时都会构建：`pnpm build`（`STATIC_EXPORT=1`）生成 `out/`，再由 workflow 推送到 `gh-pages` 分支。仓库 Secrets 需配置 `NOTION_TOKEN`、`NOTION_LINKS_DB_ID`、`NOTION_WEBSITE_CONFIG_ID`、`NOTION_CATEGORIES_DB_ID`；可选 `NEXT_PUBLIC_CLARITY_ID`、`GA_ID`。Pages 设置选 **Deploy from a branch / gh-pages / root**，站点地址为 `https://<owner>.github.io/<repo>/`。
+`main` 分支的 push、手动触发、每天 UTC 00:00 定时都会构建：`pnpm build`（`STATIC_EXPORT=1`）生成 `out/`，由 `actions/upload-pages-artifact` 上传、`actions/deploy-pages` 部署。仓库 Secrets 需配置 `NOTION_TOKEN`、`NOTION_LINKS_DB_ID`、`NOTION_WEBSITE_CONFIG_ID`、`NOTION_CATEGORIES_DB_ID`；可选 `NEXT_PUBLIC_CLARITY_ID`、`GA_ID`。Pages 设置的 **Build and deployment → Source** 选 **GitHub Actions**，站点地址为 `https://<owner>.github.io/<repo>/`。
 
-自定义域名时把 workflow 里的 `NEXT_PUBLIC_BASE_PATH` 置空，并在 `gh-pages` 分支根目录放 `CNAME` 文件。
+自定义域名时把 workflow 里的 `NEXT_PUBLIC_BASE_PATH` 置空，并在 Pages 设置里填 Custom domain。
