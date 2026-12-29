@@ -5,6 +5,7 @@ import { getLinks, getCategories, getWebsiteConfig } from '@/lib/notion';
 import Footer from '@/components/layout/Footer';
 import React from 'react';
 import HomeWidgets from '@/components/widgets/HomeWidgets';
+import TopBar from '@/components/layout/TopBar';
 
 // Optimize revalidation
 export const revalidate = 43200;
@@ -56,21 +57,20 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-secondary/20">
-      {/* 移动端顶部导航 */}
-      <nav className="fixed top-0 left-0 right-0 z-30 bg-white border-b lg:hidden">
-        <Navigation categories={categoriesWithSubs} config={config} />
-      </nav>
+      {/* 固定顶栏：移动/PC 共用的搜索框 */}
+      <TopBar siteTitle={config.SITE_TITLE} showThemeSwitcher={config.SHOW_THEME_SWITCHER} />
+      {/* 移动端顶部导航（Navigation 内部自带 fixed 顶栏，位置由 --topbar-height 控制） */}
       {/* PC端侧边栏导航 */}
-      <aside className="fixed left-0 top-0 w-[300px] h-screen z-20  hidden lg:block pb-24">
+      <aside className="fixed left-0 w-[300px] z-20 hidden lg:block pb-24" style={{ top: 'var(--topbar-height)', height: 'calc(100vh - var(--topbar-height))' }}>
         <Navigation categories={categoriesWithSubs} config={config} />
       </aside>
-      <main className="ml-0 lg:ml-[300px] pt-[56px] lg:pt-4 min-h-screen flex flex-col">
+      <main className="ml-0 lg:ml-[300px] min-h-screen flex flex-col" style={{ paddingTop: 'var(--main-top-padding)' }}>
         {config.WIDGET_CONFIG && (
           <div className="w-full">
               <HomeWidgets config={config} />
           </div>
         )}
-        <div className="flex-1 w-full min-w-0 overflow-x-hidden px-4 py-4 lg:pt-0 pb-24 pt-16">
+        <div className="flex-1 w-full min-w-0 overflow-x-hidden px-4 py-4 pb-24">
           <LinkContainer 
             initialLinks={processedLinks} 
             enabledCategories={enabledCategories}

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, memo, useCallback } from 'react'
 import { cn } from '@/lib/utils'
-import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher'
 import * as Icons from 'lucide-react'
 import { WebsiteConfig } from '@/types'
 import { useTheme } from 'next-themes'
@@ -85,13 +84,13 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
   return (
     <>
       {/* 移动端顶部导航 */}
-      <nav className="lg:hidden fixed top-0 left-0 right-0 z-20 bg-background border-b">
+      <nav className="lg:hidden fixed left-0 right-0 z-30 bg-background border-b" style={{ top: 'var(--topbar-height)' }}>
         <div className="flex items-center justify-between px-4 h-16">
           <div className="flex items-center space-x-2">
             <Icons.Rocket className="w-5 h-5 text-foreground" />
             <span className="neon-title">{config.SITE_TITLE}</span>
           </div>
-          {config.SHOW_THEME_SWITCHER !== 'false' && <ThemeSwitcher />}
+          {/* 主题切换已移到固定顶栏，避免重复 */}
         </div>
         <div className="overflow-x-auto flex items-center h-12 border-t scrollbar-none">
           <div className="flex px-4 min-w-full">
@@ -128,13 +127,13 @@ const Navigation = memo(function Navigation({ categories, config = defaultConfig
       </nav>
 
       {/* 桌面端边导航 */}
-      <nav className="hidden lg:block w-[280px] flex-shrink-0 h-screen sticky top-0 p-4 overflow-y-auto border-r">
+      <nav className="hidden lg:block w-[280px] flex-shrink-0 h-full p-4 overflow-y-auto border-r">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-2">
             <Icons.Rocket className="w-5 h-5 text-foreground" />
             <span className="neon-title">{config.SITE_TITLE}</span>
           </div>
-          {config.SHOW_THEME_SWITCHER !== 'false' && <ThemeSwitcher />}
+          {/* 主题切换已移到固定顶栏，避免重复 */}
         </div>
         <ul className="space-y-1 pb-24">
           {categories.map((category) => {

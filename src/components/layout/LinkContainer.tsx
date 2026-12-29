@@ -1,8 +1,9 @@
 // src/components/LinkContainer.tsx
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef, memo } from "react";
+import React, { useState, useEffect, useMemo, memo } from "react";
 import { filterLinks, normalizeQuery } from "@/lib/search";
+import { useSearchStore } from "@/lib/search-store";
 import LinkCard from "@/components/ui/LinkCard";
 import * as Icons from "lucide-react";
 import { Link, Category } from '@/types';
@@ -20,27 +21,11 @@ const LinkContainer = memo(function LinkContainer({
 }: LinkContainerProps) {
   const [mounted, setMounted] = useState(false);
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
-  const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
+  const query = useSearchStore((state) => state.query);
 
   useEffect(() => {
     setMounted(true);
     setCurrentTime(new Date());
-  }, []);
-
-  // Ctrl/⌘ + K 聚焦搜索框，Esc 清空
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        searchRef.current?.focus();
-      } else if (event.key === "Escape" && document.activeElement === searchRef.current) {
-        setQuery("");
-        searchRef.current?.blur();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const normalizedQuery = normalizeQuery(query);
@@ -82,29 +67,6 @@ const LinkContainer = memo(function LinkContainer({
 
   return (
     <div className="w-full min-w-0">
-      <div className="relative z-20 mb-8">
-        <Icons.Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-        <input
-          ref={searchRef}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="搜索名称、描述、网址、分类或标签…（Ctrl/⌘ + K）"
-          aria-label="搜索书签"
-          className="w-full h-11 pl-10 pr-10 rounded-lg border border-border bg-card/80 text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-ring"
-        />
-        {query && (
-          <button
-            type="button"
-            onClick={() => setQuery("")}
-            aria-label="清空搜索"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-          >
-            <Icons.X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
-
       {normalizedQuery ? (
         <section className="space-y-4 pb-12" aria-live="polite">
           <div className="text-sm text-muted-foreground">
