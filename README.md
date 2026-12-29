@@ -97,7 +97,7 @@ pnpm build
 
 站点地址：`https://cxyzzz.github.io/notion_bookmarks/`
 
-- 触发：`main` 分支 push、`workflow_dispatch` 手动、每天 UTC 00:00（北京 08:00）定时（刷新 Notion 数据）。
+- 触发：`main` 分支 push、`workflow_dispatch` 手动、每天北京 09:00 与 21:00（UTC 01:00 / 13:00）定时（刷新 Notion 数据）；临时改动可随时在 Actions 页面手动 Run workflow 兜底，不必等定时。
 - 流程：`pnpm build`（`STATIC_EXPORT=1`）生成 `out/`，经 `configure-pages` → `upload-pages-artifact` → `deploy-pages` 部署，部署记录挂在 `github-pages` environment。
 - Pages 设置：**Build and deployment → Source** 选 **GitHub Actions**。
 - 仓库 Secrets：`NOTION_TOKEN`、`NOTION_LINKS_DB_ID`、`NOTION_WEBSITE_CONFIG_ID`、`NOTION_CATEGORIES_DB_ID`；可选 `NEXT_PUBLIC_CLARITY_ID`、`GA_ID`。

@@ -5,8 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Notion 数据变更后定时重建（UTC 00:00 = 北京 08:00）
-    - cron: '0 0 * * *'
+    # cron 固定用 UTC；北京上午 9 点 / 晚上 9 点 = UTC 01:00 / 13:00
+    # 定时重建用于同步 Notion 数据，高频时段可能略有延迟
+    - cron: '0 1 * * *'
+    - cron: '0 13 * * *'
 
 # 只允许一个部署在进行中，且不打断正在跑的那次
 concurrency:
