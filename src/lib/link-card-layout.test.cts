@@ -14,7 +14,7 @@ test('链接卡片把标签固定在卡片底部区域', () => {
   const linkCard = readProjectFile('src/components/ui/LinkCard.tsx');
 
   assert.ok(
-    linkCard.includes('"group flex h-full flex-col p-4'),
+    linkCard.includes('"group relative flex h-full flex-col p-4'),
     'LinkCard 根节点需要是占满高度的纵向 flex 容器'
   );
   assert.ok(

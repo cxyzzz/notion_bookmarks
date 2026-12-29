@@ -201,7 +201,7 @@ const LinkCard = memo(function LinkCard({ link, className }: LinkCardProps) {
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         className={cn(
-          "group flex h-full flex-col p-4 rounded-xl border border-border/50 bg-card hover:border-primary/50 transition-all",
+          "group relative flex h-full flex-col p-4 rounded-xl border border-border/50 bg-card hover:border-primary/50 transition-all",
           "hover:shadow-lg hover:shadow-primary/5",
           "w-full max-w-full",
           className
@@ -305,7 +305,8 @@ const LinkCard = memo(function LinkCard({ link, className }: LinkCardProps) {
         </div>
 
         {/* 渐变悬浮效果 */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-transparent via-transparent to-transparent
+        <div aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-transparent via-transparent to-transparent
                       group-hover:from-primary/5 group-hover:via-primary/2 group-hover:to-transparent
                       transition-colors duration-500" />
       </motion.a>

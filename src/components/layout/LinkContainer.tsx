@@ -82,7 +82,7 @@ const LinkContainer = memo(function LinkContainer({
 
   return (
     <div className="w-full min-w-0">
-      <div className="relative mb-8">
+      <div className="relative z-20 mb-8">
         <Icons.Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
         <input
           ref={searchRef}
