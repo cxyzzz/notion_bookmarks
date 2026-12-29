@@ -34,7 +34,7 @@ export default function SearchBox() {
         onChange={(event) => setQuery(event.target.value)}
         placeholder="搜索书签…（Ctrl/⌘ + K）"
         aria-label="搜索书签"
-        className="w-full h-9 pl-9 pr-8 rounded-lg border border-border bg-card/80 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-ring"
+        className="w-full h-9 pl-9 pr-2 rounded-lg border border-border bg-card/80 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-ring"
       />
     </div>
   );
